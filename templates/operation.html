@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<form method="post" class="panel">{% csrf_token %}<h2>{{title}}</h2><p>Balance: {{user.balance_display}}</p>
+{% if kind == "withdraw" %}<div class="d-grid gap-2 mb-3 two">{% for a in amounts %}<button class="btn btn-outline-primary" name="amount" value="{{a}}" formnovalidate>₹{{a}}</button>{% endfor %}</div><label class="form-label w-100">Other amount (multiples of ₹100)<input class="form-control" type="number" name="custom" min="100" step="100"></label>
+{% else %}{% if kind == "transfer" %}<label class="form-label w-100">Receiver account number<input class="form-control" name="receiver" pattern="[0-9]{10}" required></label>{% endif %}<label class="form-label w-100">Amount (₹)<input class="form-control" type="number" name="amount" min="0.01" step="0.01" required></label>{% endif %}<button class="btn btn-primary w-100">Confirm {{title|lower}}</button></form>
+{% endblock %}

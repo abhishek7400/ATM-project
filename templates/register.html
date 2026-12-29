@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}
+<form method="post" class="panel">{% csrf_token %}<h2>Open an account</h2>{% include "fields.html" %}<button class="btn btn-primary w-100">Create account</button></form>
+{% endblock %}

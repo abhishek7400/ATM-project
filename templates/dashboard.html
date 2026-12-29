@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<section class="screen"><p>Welcome, {{user.full_name}}</p><h1>{{user.balance_display}}</h1><p class="mb-0">Available balance, account ••••••{{user.account_number|slice:"-4:"}}</p></section>
+<div class="keys"><a href="{% url 'balance' %}"><i class="bi bi-wallet2"></i>Balance</a><a href="{% url 'withdraw' %}"><i class="bi bi-cash-stack"></i>Withdraw</a><a href="{% url 'deposit' %}"><i class="bi bi-piggy-bank"></i>Deposit</a><a href="{% url 'transfer' %}"><i class="bi bi-arrow-left-right"></i>Transfer</a><a href="{% url 'statement' %}"><i class="bi bi-receipt"></i>Mini statement</a><a href="{% url 'change_pin' %}"><i class="bi bi-key"></i>Change PIN</a></div>
+<h2 class="h5">Recent transactions</h2>{% include "table.html" %}<a href="{% url 'statement' %}?all=1">View full history</a>
+{% endblock %}

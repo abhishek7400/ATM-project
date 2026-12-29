@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}
+<section class="screen"><p>{{user.full_name}}, account ••••••{{user.account_number|slice:"-4:"}}</p><h1>{{user.balance_display}}</h1><p class="mb-0">Status: {{user.account_status}}</p></section>
+{% endblock %}
